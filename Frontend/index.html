@@ -437,14 +437,10 @@
   <!-- Application Logic -->
   <script>
     (function () {
-      // Automatically route to Flask on port 5000 if opened via file:// or VS Code Live Server (ports 5500/5501)
-      const isLocalStaticPreview =
-        window.location.protocol === 'file:' ||
-        ['5500', '5501', '3000', '8080'].includes(window.location.port);
+      // Live Render Web Service URL
+      const RENDER_BACKEND_URL = 'https://hospital-patient-complaint-management.onrender.com';
 
-      const API_ENDPOINT = isLocalStaticPreview
-        ? 'http://127.0.0.1:5000/api/submit-complaint'
-        : '/api/submit-complaint';
+      const API_ENDPOINT = `${RENDER_BACKEND_URL}/api/submit-complaint`;
 
       // Complaint categories and exact subcategories
       const COMPLAINT_DATA = {
