@@ -1,25 +1,30 @@
 import os
 import random
 import smtplib
+import socket
 from datetime import datetime
 from email.message import EmailMessage
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
-# Load environment variables from .env file (for local development)
-# On Render, environment variables set in the dashboard are automatically loaded
+# Load .env for local testing; Render automatically injects Dashboard Environment Variables
 load_dotenv()
 
-# Serve static frontend files from the "public" directory
-app = Flask(__name__, static_folder="public", static_url_path="")
-CORS(app)
+# Resolve paths reliably on Render regardless of working directory
+BASE_DIR = Path(__file__).resolve().parent
+PUBLIC_DIR = BASE_DIR / "public"
+STATIC_FOLDER = str(PUBLIC_DIR) if PUBLIC_DIR.exists() else str(BASE_DIR)
+
+app = Flask(__name__, static_folder=STATIC_FOLDER, static_url_path="")
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 
 def get_mail_config() -> tuple[str, str, str]:
-    """Fetches and validates Gmail SMTP settings from environment variables."""
+    """Fetches Gmail SMTP credentials from Render Environment Variables or .env."""
     sender_gmail = os.getenv("SENDER_GMAIL", "").strip()
     gmail_app_password = os.getenv("GMAIL_APP_PASSWORD", "").strip().replace(" ", "")
     recipient_email = os.getenv("RECIPIENT_EMAIL", "laluprasad7373@gmail.com").strip()
@@ -33,28 +38,46 @@ def generate_reference_number() -> str:
     return f"HR-{date_part}-{random_part}"
 
 
+def deliver_via_gmail(msg: EmailMessage, sender_gmail: str, gmail_app_password: str) -> None:
+    """
+    Sends email via Gmail SMTP.
+    Tries SSL (port 465) first, then falls back to STARTTLS (port 587)
+    for maximum compatibility on Render cloud instances.
+    """
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as smtp:
+            smtp.login(sender_gmail, gmail_app_password)
+            smtp.send_message(msg)
+    except (socket.timeout, OSError, smtplib.SMTPServerDisconnected):
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=15) as smtp:
+            smtp.ehlo()
+            smtp.starttls()
+            smtp.ehlo()
+            smtp.login(sender_gmail, gmail_app_password)
+            smtp.send_message(msg)
+
+
 def compose_and_send_email(data: dict, reference_number: str, submitted_at: str) -> None:
-    """Composes plain-text + HTML complaint report and sends via Gmail SMTP."""
+    """Composes plain-text + HTML complaint report and sends it to the hospital email."""
     sender_gmail, gmail_app_password, recipient_email = get_mail_config()
 
     if not sender_gmail or not gmail_app_password:
         raise RuntimeError(
-            "Missing SENDER_GMAIL or GMAIL_APP_PASSWORD in .env / Render Environment Variables."
+            "Missing SENDER_GMAIL or GMAIL_APP_PASSWORD in Render Environment Variables."
         )
 
-    patient_name = data["patientName"]
-    room_number = data["roomNumber"]
+    patient_name = str(data["patientName"]).strip()
+    room_number = str(data["roomNumber"]).strip()
     patient_phone = str(data.get("patientPhone", "")).strip() or "Not provided"
     patient_email = str(data.get("patientEmail", "")).strip()
     display_email = patient_email if patient_email else "Not provided"
-    category = data["category"]
-    specific_complaint = data["specificComplaint"]
+    category = str(data["category"]).strip()
+    specific_complaint = str(data["specificComplaint"]).strip()
     description = str(data.get("description", "")).strip() or "No additional description provided."
     priority = str(data.get("priority", "")).strip() or "Not specified"
 
     subject = f"New Hospital Patient Complaint – {room_number}"
 
-    # Plain-text email body
     plain_body = f"""HAMZA REHAB - NEW PATIENT COMPLAINT REPORT
 ==================================================
 Reference Number  : {reference_number}
@@ -73,7 +96,6 @@ Complaint Description:
 ==================================================
 """
 
-    # Clean, structured HTML email body
     html_body = f"""
     <div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; border: 1px solid #c5dcf8; border-radius: 12px; overflow: hidden;">
       <div style="background-color: #0b3d91; color: #ffffff; padding: 20px 24px;">
@@ -108,15 +130,12 @@ Complaint Description:
     msg.set_content(plain_body)
     msg.add_alternative(html_body, subtype="html")
 
-    # Connect to Gmail SMTP over SSL (port 465) with a 15s timeout so Render workers don't hang
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as smtp:
-        smtp.login(sender_gmail, gmail_app_password)
-        smtp.send_message(msg)
+    deliver_via_gmail(msg, sender_gmail, gmail_app_password)
 
 
 @app.errorhandler(Exception)
 def handle_unexpected_error(err):
-    """Ensures Flask always returns JSON instead of an HTML error page."""
+    """Guarantees JSON responses on all server errors so frontend JSON parsing never fails."""
     return jsonify({
         "success": False,
         "message": f"Server error: {str(err)}",
@@ -125,13 +144,13 @@ def handle_unexpected_error(err):
 
 @app.route("/")
 def serve_index():
-    """Serves the Hamza Rehab frontend."""
+    """Serves index.html from public/ or the root project directory."""
     return send_from_directory(app.static_folder, "index.html")
 
 
 @app.route("/api/health", methods=["GET"])
 def health_check():
-    """Health check endpoint for Render."""
+    """Render health check endpoint."""
     sender_gmail, gmail_app_password, recipient_email = get_mail_config()
     return jsonify({
         "status": "ok",
@@ -142,10 +161,9 @@ def health_check():
 
 @app.route("/api/submit-complaint", methods=["POST"])
 def submit_complaint():
-    """Validates complaint payload, composes email, and delivers to recipient."""
+    """Validates only the 4 required fields, composes email, and sends via Gmail."""
     data = request.get_json(silent=True) or {}
 
-    # Only these 4 fields are required; patientPhone, patientEmail, description, and priority are optional
     required_fields = [
         "patientName",
         "roomNumber",
@@ -171,10 +189,10 @@ def submit_complaint():
     except smtplib.SMTPAuthenticationError:
         return jsonify({
             "success": False,
-            "message": "Gmail authentication failed. Verify SENDER_GMAIL and your 16-character GMAIL_APP_PASSWORD in .env.",
+            "message": "Gmail authentication failed. Check SENDER_GMAIL and 16-character GMAIL_APP_PASSWORD in Render.",
         }), 500
     except Exception as exc:
-        print(f"Email delivery failed: {exc}")
+        print(f"Email delivery failed: {exc}", flush=True)
         return jsonify({
             "success": False,
             "message": f"Failed to send complaint email: {str(exc)}",
