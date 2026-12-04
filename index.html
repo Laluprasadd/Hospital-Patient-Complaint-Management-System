@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>St. Care Multispeciality Hospital | Patient Complaint Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --dark-blue: #0b3d91;
+      --dark-blue-hover: #082d6e;
+      --primary-blue: #1d63dc;
+      --light-blue: #e8f2ff;
+      --soft-blue-bg: #f3f8ff;
+      --border-blue: #c5dcf8;
+      --white: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --low-color: #15803d;
+      --low-bg: #dcfce7;
+      --med-color: #b45309;
+      --med-bg: #fef3c7;
+      --high-color: #b91c1c;
+      --high-bg: #fee2e2;
+      --shadow: 0 10px 28px rgba(11, 61, 145, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--soft-blue-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .hospital-header {
+      background: linear-gradient(135deg, var(--dark-blue), #134eb3);
+      color: var(--white);
+      padding: 18px 0;
+      box-shadow: 0 3px 12px rgba(11, 61, 145, 0.18);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hospital-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: var(--white);
+      color: var(--dark-blue);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .hospital-name {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hospital-tagline {
+      display: block;
+      font-size: 0.85rem;
+      color: #cfe2ff;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Main Card */
+    .main-wrapper {
+      flex: 1;
+      padding: 32px 20px 48px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      border: 1px solid var(--border-blue);
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+
+    .portal-intro {
+      text-align: center;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--light-blue);
+    }
+
+    .portal-intro h1 {
+      color: var(--dark-blue);
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .portal-intro p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Sections & Inputs */
+    .form-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--light-blue);
+      color: var(--dark-blue);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .required {
+      color: #dc2626;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background-color: var(--white);
+      border: 1.5px solid var(--border-blue);
+      border-radius: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 4px rgba(29, 99, 220, 0.14);
+    }
+
+    /* Category Cards */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .category-card {
+      background: var(--soft-blue-bg);
+      border: 2px solid var(--border-blue);
+      border-radius: 14px;
+      padding: 18px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .category-card:hover {
+      background: var(--light-blue);
+      transform: translateY(-2px);
+    }
+
+    .category-card.active {
+      background: var(--dark-blue);
+      border-color: var(--dark-blue);
+      color: var(--white);
+      box-shadow: 0 8px 18px rgba(11, 61, 145, 0.24);
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--dark-blue);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+    }
+
+    .cat-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    /* Subcategory Options */
+    .subcategory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .subcat-btn {
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--white);
+      border: 1.5px solid var(--border-blue);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .subcat-btn:hover {
+      background: var(--light-blue);
+      border-color: var(--primary-blue);
+    }
+
+    .subcat-btn.active {
+      background: var(--light-blue);
+      border-color: var(--dark-blue);
+      color: var(--dark-blue);
+      font-weight: 700;
+    }
+
+    .subcat-btn .check-icon {
+      color: var(--dark-blue);
+      opacity: 0;
+    }
+
+    .subcat-btn.active .check-icon {
+      opacity: 1;
+    }
+
+    /* Priority Indicators */
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .priority-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border-blue);
+      background: var(--white);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .priority-btn strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .priority-btn small {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .priority-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .priority-low .priority-dot { background-color: var(--low-color); }
+    .priority-medium .priority-dot { background-color: var(--med-color); }
+    .priority-high .priority-dot { background-color: var(--high-color); }
+
+    .priority-low.active {
+      background: var(--low-bg);
+      border-color: var(--low-color);
+      color: var(--low-color);
+    }
+
+    .priority-medium.active {
+      background: var(--med-bg);
+      border-color: var(--med-color);
+      color: var(--med-color);
+    }
+
+    .priority-high.active {
+      background: var(--high-bg);
+      border-color: var(--high-color);
+      color: var(--high-color);
+    }
+
+    /* Submit Button */
+    .submit-wrapper {
+      margin-top: 26px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--dark-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(11, 61, 145, 0.25);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--dark-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* Alerts */
+    .alert {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background: var(--high-bg);
+      color: var(--high-color);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Success Card */
+    .success-card {
+      text-align: center;
+      padding: 44px 32px;
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      color: var(--low-color);
+      margin-bottom: 14px;
+    }
+
+    .success-card h2 {
+      color: var(--dark-blue);
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    .success-message {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+
+    .reference-box {
+      background: var(--light-blue);
+      border: 1.5px dashed var(--primary-blue);
+      border-radius: 14px;
+      padding: 16px 24px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .reference-box span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .reference-box strong {
+      font-size: 1.35rem;
+      color: var(--dark-blue);
+      letter-spacing: 0.04em;
+    }
+
+    .summary-details {
+      text-align: left;
+      background: var(--soft-blue-bg);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-blue);
+    }
+
+    .summary-details p {
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: var(--dark-blue);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .qr-preview {
+      text-align: center;
+      padding: 16px;
+      background: var(--soft-blue-bg);
+      border-radius: 12px;
+    }
+
+    .qr-preview img {
+      width: 190px;
+      height: 190px;
+      border-radius: 8px;
+      background: var(--white);
+      padding: 8px;
+    }
+
+    .qr-label {
+      margin-top: 10px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      word-break: break-all;
+      font-size: 0.9rem;
+    }
+
+    .history-list {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: var(--soft-blue-bg);
+      border: 1px solid var(--border-blue);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    .hospital-footer {
+      background: var(--white);
+      border-top: 1px solid var(--border-blue);
+      text-align: center;
+      padding: 16px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 768px) {
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-two,
+      .subcategory-grid,
+      .priority-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 22px 18px;
+      }
+      .portal-intro h1 {
+        font-size: 1.55rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Hospital Header -->
+  <header class="hospital-header">
+    <div class="container header-content">
+      <div class="hospital-brand">
+        <div class="logo-badge" aria-hidden="true">
+          <i class="fa-solid fa-hospital"></i>
+        </div>
+        <div>
+          <span class="hospital-name">St. Care Multispeciality Hospital</span>
+          <span class="hospital-tagline">24/7 Patient Care &amp; Quality Assurance</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="openHistoryBtn" class="btn-outline-light" title="View Submitted Complaints">
+          <i class="fa-solid fa-clock-rotate-left"></i> My Complaints
+        </button>
+        <button type="button" id="openQrModalBtn" class="btn-outline-light" title="Generate Room QR Codes">
+          <i class="fa-solid fa-qrcode"></i> Room QR Codes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-wrapper">
+    <!-- Complaint Form Card -->
+    <section id="complaintCard" class="card portal-card">
+      <div class="portal-intro">
+        <h1>Patient Complaint Portal</h1>
+        <p>Your feedback helps us improve our hospital services.</p>
+      </div>
+
+      <!-- Error Alert Banner -->
+      <div id="errorBanner" class="alert alert-error hidden" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="errorMessage">Please complete all required fields.</span>
+      </div>
+
+      <form id="complaintForm" novalidate>
+        <!-- Step 1: Patient Info -->
+        <div class="form-section">
+          <h2 class="section-title"><span class="step-badge">1</span> Patient Details</h2>
+          <div class="grid-two">
+            <div class="form-group">
+              <label for="patientName">Patient Name <span class="required">*</span></label>
+              <input
+                type="text"
+                id="patientName"
+                name="patientName"
+                placeholder="Enter full name"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="roomNumber">Room Number <span class="required">*</span></label>
+              <select id="roomNumber" name="roomNumber" required>
+                <option value="">-- Select Room Number --</option>
+                <option value="Room 1">Room 1</option>
+                <option value="Room 2">Room 2</option>
+                <option value="Room 3">Room 3</option>
+                <option value="Room 4">Room 4</option>
+                <option value="Room 5">Room 5</option>
+                <option value="Room 6">Room 6</option>
+                <option value="Room 7">Room 7</option>
+                <option value="Room 8">Room 8</option>
+                <option value="Room 9">Room 9</option>
+                <option value="Room 10">Room 10</option>
+                <option value="Room 11">Room 11</option>
+                <option value="Room 12">Room 12</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Complaint Category -->
+        <div class="form-section">
+          <h2 class="section-title"><span class="step-badge">2</span> Select Complaint Category <span class="required">*</span></h2>
+          <div class="category-grid" id="categoryGrid" role="radiogroup" aria-label="Complaint Category">
+            <button type="button" class="category-card" data-category="Maintenance">
+              <div class="cat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+              <span class="cat-label">Maintenance</span>
+            </button>
+
+            <button type="button" class="category-card" data-category="Ward Boy">
+              <div class="cat-icon"><i class="fa-solid fa-user-tie"></i></div>
+              <span class="cat-label">Ward Boy</span>
+            </button>
+
+            <button type="button" class="category-card" data-category="Housekeeping">
+              <div class="cat-icon"><i class="fa-solid fa-broom"></i></div>
+              <span class="cat-label">Housekeeping</span>
+            </button>
+
+            <button type="button" class="category-card" data-category="Nurses">
+              <div class="cat-icon"><i class="fa-solid fa-user-nurse"></i></div>
+              <span class="cat-label">Nurses</span>
+            </button>
+
+            <button type="button" class="category-card" data-category="Therapy">
+              <div class="cat-icon"><i class="fa-solid fa-hand-holding-medical"></i></div>
+              <span class="cat-label">Therapy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Specific Subcategory -->
+        <div id="subcategorySection" class="form-section hidden fade-in">
+          <h2 class="section-title">
+            <span class="step-badge">3</span> Select Specific Issue (<span id="selectedCategoryTitle"></span>) <span class="required">*</span>
+          </h2>
+          <div id="subcategoryGrid" class="subcategory-grid"></div>
+        </div>
+
+        <!-- Step 4: Complaint Description & Priority -->
+        <div id="detailsSection" class="form-section hidden fade-in">
+          <h2 class="section-title"><span class="step-badge">4</span> Complaint Details &amp; Priority</h2>
+
+          <div class="form-group">
+            <label for="complaintDescription">Complaint Description <span class="required">*</span></label>
+            <textarea
+              id="complaintDescription"
+              name="complaintDescription"
+              rows="5"
+              placeholder="Please explain your issue clearly so our team can resolve it quickly..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Priority Level <span class="required">*</span></label>
+            <div class="priority-grid" role="radiogroup" aria-label="Priority Level">
+              <button type="button" class="priority-btn priority-low" data-priority="Low">
+                <span class="priority-dot"></span>
+                <div>
+                  <strong>Low</strong>
+                  <small>Minor inconvenience</small>
+                </div>
+              </button>
+
+              <button type="button" class="priority-btn priority-medium" data-priority="Medium">
+                <span class="priority-dot"></span>
+                <div>
+                  <strong>Medium</strong>
+                  <small>Needs timely attention</small>
+                </div>
+              </button>
+
+              <button type="button" class="priority-btn priority-high" data-priority="High">
+                <span class="priority-dot"></span>
+                <div>
+                  <strong>High</strong>
+                  <small>Urgent assistance needed</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="submit-wrapper">
+            <button type="submit" id="submitBtn" class="btn-submit">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>SUBMIT COMPLAINT</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Success Screen Card -->
+    <section id="successCard" class="card success-card hidden fade-in" aria-live="polite">
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2>Complaint Registered</h2>
+      <p class="success-message">
+        Your complaint has been submitted successfully. Thank you for your feedback.
+      </p>
+
+      <div class="reference-box">
+        <span>Complaint Reference Number</span>
+        <strong id="referenceNumberDisplay">CMP-20261204-0000</strong>
+      </div>
+
+      <div class="summary-details" id="submittedSummary"></div>
+
+      <button type="button" id="newComplaintBtn" class="btn-submit">
+        <i class="fa-solid fa-plus"></i>
+        <span>Submit Another Complaint</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Room QR Code Modal -->
+  <div id="qrModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="qrModalTitle"><i class="fa-solid fa-qrcode"></i> Bedside Room QR Generator</h3>
+        <button type="button" id="closeQrModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">Select a room to generate a QR code that automatically pre-selects that room when scanned.</p>
+      <div class="form-group">
+        <label for="qrRoomSelect">Select Room</label>
+        <select id="qrRoomSelect">
+          <option value="Room 1">Room 1</option>
+          <option value="Room 2">Room 2</option>
+          <option value="Room 3">Room 3</option>
+          <option value="Room 4">Room 4</option>
+          <option value="Room 5">Room 5</option>
+          <option value="Room 6">Room 6</option>
+          <option value="Room 7">Room 7</option>
+          <option value="Room 8">Room 8</option>
+          <option value="Room 9">Room 9</option>
+          <option value="Room 10">Room 10</option>
+          <option value="Room 11">Room 11</option>
+          <option value="Room 12">Room 12</option>
+        </select>
+      </div>
+      <div class="qr-preview">
+        <img id="qrImage" src="" alt="Room QR Code" />
+        <p id="qrRoomLabel" class="qr-label">Room 1</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Complaint History Modal -->
+  <div id="historyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="historyModalTitle"><i class="fa-solid fa-clock-rotate-left"></i> Recent Complaints</h3>
+        <button type="button" id="closeHistoryBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">Complaints submitted from this device:</p>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <footer class="hospital-footer">
+    <div class="container">
+      <p>&copy; 2026 St. Care Multispeciality Hospital &bull; Patient Relations Department</p>
+    </div>
+  </footer>
+
+  <script>
+    const TARGET_EMAIL = 'hemanthkumarjec1994@gmail.com';
+    const STORAGE_KEY = 'hospital_complaints_records';
+
+    const COMPLAINT_DATA = {
+      Maintenance: [
+        'AC not working',
+        'Fan not working',
+        'Light not working',
+        'Electrical problems',
+        'Water leakage',
+        'Bathroom maintenance',
+        'Bed or furniture damage',
+        'Other maintenance issues',
+      ],
+      'Ward Boy': [
+        'Rude behaviour',
+        'Delay in responding to patient requests',
+        'Not attending patients properly',
+        'Lack of assistance',
+        'Improper communication',
+        'Other complaints',
+      ],
+      Housekeeping: [
+        'Room not cleaned properly',
+        'Bathroom cleaning issues',
+        'Bedsheet not changed',
+        'Dustbin not cleaned',
+        'Delay in cleaning',
+        'Rude behaviour',
+        'Other housekeeping issues',
+      ],
+      Nurses: [
+        'Rude behaviour',
+        'Delay in attending patients',
+        'Improper communication',
+        'Delay in providing prescribed care',
+        'Not responding to patient requests',
+        'Other nursing complaints',
+      ],
+      Therapy: [
+        'Delay in therapy sessions',
+        'Therapist behaviour',
+        'Session cancellation',
+        'Improper communication',
+        'Scheduling problems',
+        'Other therapy complaints',
+      ],
+    };
+
+    // State
+    let selectedCategory = '';
+    let selectedSubcategory = '';
+    let selectedPriority = '';
+
+    // DOM Elements
+    const form = document.getElementById('complaintForm');
+    const patientNameInput = document.getElementById('patientName');
+    const roomNumberSelect = document.getElementById('roomNumber');
+    const categoryCards = document.querySelectorAll('.category-card');
+    const subcategorySection = document.getElementById('subcategorySection');
+    const selectedCategoryTitle = document.getElementById('selectedCategoryTitle');
+    const subcategoryGrid = document.getElementById('subcategoryGrid');
+    const detailsSection = document.getElementById('detailsSection');
+    const descriptionInput = document.getElementById('complaintDescription');
+    const priorityButtons = document.querySelectorAll('.priority-btn');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorBanner = document.getElementById('errorBanner');
+    const errorMessage = document.getElementById('errorMessage');
+    const complaintCard = document.getElementById('complaintCard');
+    const successCard = document.getElementById('successCard');
+    const referenceNumberDisplay = document.getElementById('referenceNumberDisplay');
+    const submittedSummary = document.getElementById('submittedSummary');
+    const newComplaintBtn = document.getElementById('newComplaintBtn');
+
+    // Pre-select room if accessed via QR code URL (e.g., ?room=3)
+    const urlParams = new URLSearchParams(window.location.search);
+    const roomQuery = urlParams.get('room');
+    if (roomQuery) {
+      const formattedRoom = roomQuery.toLowerCase().startsWith('room')
+        ? roomQuery
+        : `Room ${roomQuery}`;
+      const matchingOption = Array.from(roomNumberSelect.options).find(
+        (opt) => opt.value.toLowerCase() === formattedRoom.toLowerCase()
+      );
+      if (matchingOption) {
+        roomNumberSelect.value = matchingOption.value;
+      }
+    }
+
+    function generateReferenceNumber() {
+      const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      const randomPart = Math.floor(1000 + Math.random() * 9000);
+      return `CMP-${datePart}-${randomPart}`;
+    }
+
+    function showError(msg) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function hideError() {
+      errorBanner.classList.add('hidden');
+    }
+
+    // Category Selection
+    categoryCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        hideError();
+        selectedCategory = card.dataset.category;
+        selectedSubcategory = '';
+
+        categoryCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+
+        renderSubcategories(selectedCategory);
+        subcategorySection.classList.remove('hidden');
+        detailsSection.classList.add('hidden');
+      });
+    });
+
+    function renderSubcategories(category) {
+      selectedCategoryTitle.textContent = category;
+      subcategoryGrid.innerHTML = '';
+
+      const options = COMPLAINT_DATA[category] || [];
+      options.forEach((issue) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'subcat-btn';
+        btn.innerHTML = `
+          <span>${issue}</span>
+          <i class="fa-solid fa-circle-check check-icon"></i>
+        `;
+
+        btn.addEventListener('click', () => {
+          hideError();
+          selectedSubcategory = issue;
+          document.querySelectorAll('.subcat-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          detailsSection.classList.remove('hidden');
+        });
+
+        subcategoryGrid.appendChild(btn);
+      });
+    }
+
+    // Priority Selection
+    priorityButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        hideError();
+        selectedPriority = btn.dataset.priority;
+        priorityButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Save locally in browser storage
+    function saveRecordLocally(record) {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      existing.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+    }
+
+    // Form Submission via FormSubmit AJAX endpoint (No backend required)
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const patientName = patientNameInput.value.trim();
+      const roomNumber = roomNumberSelect.value;
+      const description = descriptionInput.value.trim();
+
+      if (!patientName) return showError('Please enter the Patient Name.');
+      if (!roomNumber) return showError('Please select a Room Number (Room 1 to Room 12).');
+      if (!selectedCategory) return showError('Please select a Complaint Category.');
+      if (!selectedSubcategory) return showError('Please select a Specific Complaint issue.');
+      if (!description) return showError('Please enter a Complaint Description explaining the issue.');
+      if (!selectedPriority) return showError('Please select a Priority Level (Low, Medium, or High).');
+
+      const referenceNumber = generateReferenceNumber();
+      const submittedAt = new Date().toLocaleString('en-IN', {
+        dateStyle: 'full',
+        timeStyle: 'medium',
+      });
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>SENDING COMPLAINT...</span>';
+
+      const emailPayload = {
+        _subject: `New Hospital Patient Complaint – ${roomNumber}`,
+        _template: 'table',
+        _captcha: 'false',
+        'Reference Number': referenceNumber,
+        'Patient Name': patientName,
+        'Room Number': roomNumber,
+        'Complaint Category': selectedCategory,
+        'Specific Complaint': selectedSubcategory,
+        'Complaint Description': description,
+        'Priority Level': selectedPriority,
+        'Date and Time of Submission': submittedAt,
+      };
+
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(emailPayload),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success === 'false') {
+          throw new Error(result.message || 'Unable to send email right now. Please try again.');
+        }
+
+        // Save record locally
+        saveRecordLocally({
+          referenceNumber,
+          patientName,
+          roomNumber,
+          category: selectedCategory,
+          specificComplaint: selectedSubcategory,
+          description,
+          priority: selectedPriority,
+          submittedAt,
+        });
+
+        // Display Success Screen
+        referenceNumberDisplay.textContent = referenceNumber;
+        submittedSummary.innerHTML = `
+          <p><strong>Patient Name:</strong> ${patientName}</p>
+          <p><strong>Room Number:</strong> ${roomNumber}</p>
+          <p><strong>Category:</strong> ${selectedCategory} &mdash; ${selectedSubcategory}</p>
+          <p><strong>Priority Level:</strong> ${selectedPriority}</p>
+          <p><strong>Submitted On:</strong> ${submittedAt}</p>
+        `;
+
+        complaintCard.classList.add('hidden');
+        successCard.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showError(
+          err.message.includes('Failed to fetch')
+            ? 'Network error: Please check your internet connection or serve this file over http:// (e.g., Live Server / Netlify) so email delivery can complete.'
+            : err.message
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>SUBMIT COMPLAINT</span>';
+      }
+    });
+
+    // Reset Form for Another Complaint
+    newComplaintBtn.addEventListener('click', () => {
+      form.reset();
+      selectedCategory = '';
+      selectedSubcategory = '';
+      selectedPriority = '';
+
+      categoryCards.forEach((c) => c.classList.remove('active'));
+      priorityButtons.forEach((b) => b.classList.remove('active'));
+      subcategorySection.classList.add('hidden');
+      detailsSection.classList.add('hidden');
+      hideError();
+
+      successCard.classList.add('hidden');
+      complaintCard.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Room QR Modal Logic
+    const qrModal = document.getElementById('qrModal');
+    const openQrModalBtn = document.getElementById('openQrModalBtn');
+    const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+    const qrRoomSelect = document.getElementById('qrRoomSelect');
+    const qrImage = document.getElementById('qrImage');
+    const qrRoomLabel = document.getElementById('qrRoomLabel');
+
+    function updateQrCode() {
+      const room = qrRoomSelect.value;
+      const roomNum = room.replace('Room ', '');
+      const baseUrl = window.location.href.split('?')[0];
+      const targetUrl = `${baseUrl}?room=${roomNum}`;
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
+      qrRoomLabel.textContent = `${room} — ${targetUrl}`;
+    }
+
+    openQrModalBtn.addEventListener('click', () => {
+      updateQrCode();
+      qrModal.classList.remove('hidden');
+    });
+
+    closeQrModalBtn.addEventListener('click', () => qrModal.classList.add('hidden'));
+    qrRoomSelect.addEventListener('change', updateQrCode);
+
+    // Local History Modal Logic
+    const historyModal = document.getElementById('historyModal');
+    const openHistoryBtn = document.getElementById('openHistoryBtn');
+    const closeHistoryBtn = document.getElementById('closeHistoryBtn');
+    const historyList = document.getElementById('historyList');
+
+    openHistoryBtn.addEventListener('click', () => {
+      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (records.length === 0) {
+        historyList.innerHTML = '<p style="color:#475569;">No complaints submitted from this browser yet.</p>';
+      } else {
+        historyList.innerHTML = records
+          .map(
+            (r) => `
+            <div class="history-item">
+              <strong>${r.referenceNumber}</strong> &bull; ${r.roomNumber} (${r.priority})<br/>
+              <span><strong>${r.category}:</strong> ${r.specificComplaint}</span><br/>
+              <small style="color:#475569;">${r.submittedAt}</small>
+            </div>
+          `
+          )
+          .join('');
+      }
+      historyModal.classList.remove('hidden');
+    });
+
+    closeHistoryBtn.addEventListener('click', () => historyModal.classList.add('hidden'));
+
+    // Close modals when clicking outside
+    window.addEventListener('click', (e) => {
+      if (e.target === qrModal) qrModal.classList.add('hidden');
+      if (e.target === historyModal) historyModal.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
