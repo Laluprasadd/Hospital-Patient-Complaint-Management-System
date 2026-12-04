@@ -35,6 +35,13 @@ def get_mail_config() -> tuple[str, str, str, str]:
 
 
 def generate_reference_number() -> str:
+    """Generates a unique reference ID like HR-20261204-4821."""
+    now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
+    date_part = now_ist.strftime("%Y%m%d")
+    rand_part = random.randint(1000, 9999)
+    return f"HR-{date_part}-{rand_part}"
+
+
 def deliver_via_resend_https(
     resend_api_key: str,
     recipient_email: str,
@@ -147,6 +154,18 @@ Complaint Description:
           <tr><td style="padding: 8px 0; font-weight: bold;">Phone Number:</td><td>{patient_phone}</td></tr>
           <tr><td style="padding: 8px 0; font-weight: bold;">Email Address:</td><td>{display_email}</td></tr>
           <tr><td style="padding: 8px 0; font-weight: bold;">Category:</td><td>{category}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Specific Issue:</td><td>{specific_complaint}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Priority Level:</td><td>{priority}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Submitted At:</td><td>{submitted_at}</td></tr>
+        </table>
+        <div style="margin-top: 18px; padding: 14px; background-color: #f3f8ff; border-left: 4px solid #1d63dc; border-radius: 6px;">
+          <p style="margin: 0 0 6px; font-weight: bold; color: #0b3d91;">Complaint Description:</p>
+          <p style="margin: 0; white-space: pre-wrap;">{description}</p>
+        </div>
+      </div>
+    </div>
+    """
+
     # Prefer HTTPS API on Render Free Tier (bypasses Render's outbound SMTP block)
     if resend_api_key:
         deliver_via_resend_https(
