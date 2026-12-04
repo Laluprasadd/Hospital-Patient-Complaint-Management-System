@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamza Rehab | Patient Complaint Portal</title>
+  <!-- Load Google Fonts: Inter for crisp legibility across all age groups -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Font Awesome for clean medical and service icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            hospital: {
+              dark: '#0b3d91',
+              darker: '#082c6c',
+              primary: '#1d63dc',
+              light: '#e8f2ff',
+              soft: '#f3f8ff',
+              border: '#c5dcf8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-hospital-soft text-slate-900 font-sans min-h-screen flex flex-col antialiased selection:bg-hospital-primary selection:text-white">
+
+  <!-- Top Hospital Header -->
+  <header class="bg-gradient-to-r from-hospital-dark to-hospital-primary text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-white text-hospital-dark flex items-center justify-center text-2xl shadow-sm shrink-0">
+          <i class="fa-solid fa-hospital"></i>
+        </div>
+        <div>
+          <span class="block text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Hamza Rehab</span>
+          <span class="block text-xs sm:text-sm text-blue-100 font-medium">Patient Care &amp; Service Quality Portal</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          id="openQrModalBtn"
+          class="bg-white/15 hover:bg-white/25 active:scale-95 text-white border border-white/30 px-4 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+          title="Scan QR Code to Open Website"
+        >
+          <i class="fa-solid fa-qrcode text-base"></i>
+          <span>Scan Website QR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- Main Complaint Form Card -->
+    <section id="complaintCard" class="bg-white rounded-3xl border border-hospital-border shadow-xl shadow-blue-900/5 p-5 sm:p-8 md:p-10 transition-all">
+
+      <!-- Portal Heading -->
+      <div class="text-center pb-6 mb-7 border-b-2 border-hospital-light">
+        <span class="inline-block bg-hospital-light text-hospital-dark text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+          Hamza Rehab Feedback Desk
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-hospital-dark tracking-tight mb-2">
+          Patient Complaint Portal
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Your feedback helps us improve our hospital services.
+        </p>
+      </div>
+
+      <!-- Validation / Network Error Message Box -->
+      <div id="errorBanner" class="hidden bg-red-50 border border-red-300 text-red-800 px-4 py-3.5 rounded-2xl mb-6 flex items-center gap-3 text-sm sm:text-base font-medium" role="alert">
+        <i class="fa-solid fa-circle-exclamation text-red-600 text-lg shrink-0"></i>
+        <span id="errorMessage">Please fill out all required fields before submitting.</span>
+      </div>
+
+      <form id="complaintForm" novalidate>
+
+        <!-- Step 1: Patient Details -->
+        <div class="mb-8">
+          <h2 class="text-lg font-bold text-hospital-dark mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-hospital-light text-hospital-dark text-sm font-extrabold flex items-center justify-center shrink-0">1</span>
+            <span>Patient Information</span>
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Patient Name -->
+            <div>
+              <label for="patientName" class="block text-sm sm:text-base font-semibold text-slate-800 mb-2">
+                Patient Name <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="patientName"
+                name="patientName"
+                placeholder="Enter patient's full name"
+                autocomplete="name"
+                required
+                class="w-full px-4 py-3.5 text-base text-slate-900 bg-white border-2 border-hospital-border rounded-2xl focus:outline-none focus:border-hospital-primary focus:ring-4 focus:ring-blue-500/15 transition"
+              />
+            </div>
+
+            <!-- Room Number Dropdown (12 Static Rooms) -->
+            <div>
+              <label for="roomNumber" class="block text-sm sm:text-base font-semibold text-slate-800 mb-2">
+                Room Number <span class="text-red-600">*</span>
+              </label>
+              <div class="relative">
+                <select
+                  id="roomNumber"
+                  name="roomNumber"
+                  required
+                  class="w-full px-4 py-3.5 text-base text-slate-900 bg-white border-2 border-hospital-border rounded-2xl appearance-none focus:outline-none focus:border-hospital-primary focus:ring-4 focus:ring-blue-500/15 transition cursor-pointer"
+                >
+                  <option value="">-- Select Room Number --</option>
+                  <option value="Room 1">Room 1</option>
+                  <option value="Room 2">Room 2</option>
+                  <option value="Room 3">Room 3</option>
+                  <option value="Room 4">Room 4</option>
+                  <option value="Room 5">Room 5</option>
+                  <option value="Room 6">Room 6</option>
+                  <option value="Room 7">Room 7</option>
+                  <option value="Room 8">Room 8</option>
+                  <option value="Room 9">Room 9</option>
+                  <option value="Room 10">Room 10</option>
+                  <option value="Room 11">Room 11</option>
+                  <option value="Room 12">Room 12</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-hospital-dark">
+                  <i class="fa-solid fa-chevron-down text-sm"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Patient Phone Number -->
+            <div>
+              <label for="patientPhone" class="block text-sm sm:text-base font-semibold text-slate-800 mb-2">
+                Phone Number <span class="text-slate-400 font-normal text-xs sm:text-sm">(Optional)</span>
+              </label>
+              <input
+                type="tel"
+                id="patientPhone"
+                name="patientPhone"
+                placeholder="Enter contact phone number (optional)"
+                autocomplete="tel"
+                class="w-full px-4 py-3.5 text-base text-slate-900 bg-white border-2 border-hospital-border rounded-2xl focus:outline-none focus:border-hospital-primary focus:ring-4 focus:ring-blue-500/15 transition"
+              />
+            </div>
+
+            <!-- Patient Email Address -->
+            <div>
+              <label for="patientEmail" class="block text-sm sm:text-base font-semibold text-slate-800 mb-2">
+                Email Address <span class="text-slate-400 font-normal text-xs sm:text-sm">(Optional)</span>
+              </label>
+              <input
+                type="email"
+                id="patientEmail"
+                name="patientEmail"
+                placeholder="Enter email address (optional)"
+                autocomplete="email"
+                class="w-full px-4 py-3.5 text-base text-slate-900 bg-white border-2 border-hospital-border rounded-2xl focus:outline-none focus:border-hospital-primary focus:ring-4 focus:ring-blue-500/15 transition"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Complaint Category -->
+        <div class="mb-8">
+          <h2 class="text-lg font-bold text-hospital-dark mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-hospital-light text-hospital-dark text-sm font-extrabold flex items-center justify-center shrink-0">2</span>
+            <span>Select Complaint Category <span class="text-red-600">*</span></span>
+          </h2>
+
+          <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5" role="radiogroup" aria-label="Complaint Category">
+            <!-- 1. Maintenance -->
+            <button
+              type="button"
+              data-category="Maintenance"
+              class="category-card group bg-hospital-soft hover:bg-hospital-light border-2 border-hospital-border rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer active:scale-95"
+            >
+              <div class="cat-icon w-12 h-12 rounded-2xl bg-white text-hospital-dark flex items-center justify-center text-xl shadow-sm transition">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </div>
+              <span class="cat-label font-bold text-sm sm:text-base text-slate-800 text-center">Maintenance</span>
+            </button>
+
+            <!-- 2. Ward Boy -->
+            <button
+              type="button"
+              data-category="Ward Boy"
+              class="category-card group bg-hospital-soft hover:bg-hospital-light border-2 border-hospital-border rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer active:scale-95"
+            >
+              <div class="cat-icon w-12 h-12 rounded-2xl bg-white text-hospital-dark flex items-center justify-center text-xl shadow-sm transition">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <span class="cat-label font-bold text-sm sm:text-base text-slate-800 text-center">Ward Boy</span>
+            </button>
+
+            <!-- 3. Housekeeping -->
+            <button
+              type="button"
+              data-category="Housekeeping"
+              class="category-card group bg-hospital-soft hover:bg-hospital-light border-2 border-hospital-border rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer active:scale-95"
+            >
+              <div class="cat-icon w-12 h-12 rounded-2xl bg-white text-hospital-dark flex items-center justify-center text-xl shadow-sm transition">
+                <i class="fa-solid fa-broom"></i>
+              </div>
+              <span class="cat-label font-bold text-sm sm:text-base text-slate-800 text-center">Housekeeping</span>
+            </button>
+
+            <!-- 4. Nurses -->
+            <button
+              type="button"
+              data-category="Nurses"
+              class="category-card group bg-hospital-soft hover:bg-hospital-light border-2 border-hospital-border rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer active:scale-95"
+            >
+              <div class="cat-icon w-12 h-12 rounded-2xl bg-white text-hospital-dark flex items-center justify-center text-xl shadow-sm transition">
+                <i class="fa-solid fa-user-nurse"></i>
+              </div>
+              <span class="cat-label font-bold text-sm sm:text-base text-slate-800 text-center">Nurses</span>
+            </button>
+
+            <!-- 5. Therapy -->
+            <button
+              type="button"
+              data-category="Therapy"
+              class="category-card col-span-2 sm:col-span-1 group bg-hospital-soft hover:bg-hospital-light border-2 border-hospital-border rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer active:scale-95"
+            >
+              <div class="cat-icon w-12 h-12 rounded-2xl bg-white text-hospital-dark flex items-center justify-center text-xl shadow-sm transition">
+                <i class="fa-solid fa-hand-holding-medical"></i>
+              </div>
+              <span class="cat-label font-bold text-sm sm:text-base text-slate-800 text-center">Therapy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Specific Subcategory Options -->
+        <div id="subcategorySection" class="hidden mb-8">
+          <h2 class="text-lg font-bold text-hospital-dark mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-hospital-light text-hospital-dark text-sm font-extrabold flex items-center justify-center shrink-0">3</span>
+            <span>Select Specific Issue (<span id="selectedCategoryTitle"></span>) <span class="text-red-600">*</span></span>
+          </h2>
+          <div id="subcategoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Step 4: Complaint Description & Priority Level -->
+        <div id="detailsSection" class="hidden">
+          <h2 class="text-lg font-bold text-hospital-dark mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-hospital-light text-hospital-dark text-sm font-extrabold flex items-center justify-center shrink-0">4</span>
+            <span>Complaint Details &amp; Priority</span>
+          </h2>
+
+          <!-- Large Textarea for Description -->
+          <div class="mb-6">
+            <label for="complaintDescription" class="block text-sm sm:text-base font-semibold text-slate-800 mb-2">
+              Complaint Description <span class="text-slate-400 font-normal text-xs sm:text-sm">(Optional)</span>
+            </label>
+            <textarea
+              id="complaintDescription"
+              name="complaintDescription"
+              rows="5"
+              placeholder="Optionally describe your complaint in detail so our team at Hamza Rehab can assist you quickly..."
+              class="w-full px-4 py-3.5 text-base text-slate-900 bg-white border-2 border-hospital-border rounded-2xl focus:outline-none focus:border-hospital-primary focus:ring-4 focus:ring-blue-500/15 transition"
+            ></textarea>
+          </div>
+
+          <!-- Priority Level Options (Optional - All 3 intact) -->
+          <div class="mb-8">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 mb-2.5">
+              Priority Level <span class="text-slate-400 font-normal text-xs sm:text-sm">(Optional)</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" role="radiogroup" aria-label="Priority Level">
+              <!-- Low Priority -->
+              <button
+                type="button"
+                data-priority="Low"
+                class="priority-btn border-2 border-hospital-border bg-white hover:bg-green-50/70 rounded-2xl p-4 flex items-center gap-3.5 text-left transition-all cursor-pointer active:scale-95"
+              >
+                <span class="w-4 h-4 rounded-full bg-green-600 shrink-0 ring-4 ring-green-100"></span>
+                <div>
+                  <span class="block font-bold text-slate-900 text-base">Low</span>
+                  <span class="block text-xs text-slate-500">Minor issue</span>
+                </div>
+              </button>
+
+              <!-- Medium Priority -->
+              <button
+                type="button"
+                data-priority="Medium"
+                class="priority-btn border-2 border-hospital-border bg-white hover:bg-amber-50/70 rounded-2xl p-4 flex items-center gap-3.5 text-left transition-all cursor-pointer active:scale-95"
+              >
+                <span class="w-4 h-4 rounded-full bg-amber-500 shrink-0 ring-4 ring-amber-100"></span>
+                <div>
+                  <span class="block font-bold text-slate-900 text-base">Medium</span>
+                  <span class="block text-xs text-slate-500">Needs attention</span>
+                </div>
+              </button>
+
+              <!-- High Priority -->
+              <button
+                type="button"
+                data-priority="High"
+                class="priority-btn border-2 border-hospital-border bg-white hover:bg-red-50/70 rounded-2xl p-4 flex items-center gap-3.5 text-left transition-all cursor-pointer active:scale-95"
+              >
+                <span class="w-4 h-4 rounded-full bg-red-600 shrink-0 ring-4 ring-red-100"></span>
+                <div>
+                  <span class="block font-bold text-slate-900 text-base">High</span>
+                  <span class="block text-xs text-slate-500">Urgent assistance</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Prominent SUBMIT COMPLAINT Button -->
+          <div>
+            <button
+              type="submit"
+              id="submitBtn"
+              class="w-full py-4 px-6 bg-hospital-dark hover:bg-hospital-darker active:scale-[0.99] text-white font-extrabold text-base sm:text-lg tracking-wide rounded-full shadow-lg shadow-blue-900/25 flex items-center justify-center gap-3 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>SUBMIT COMPLAINT</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Successful Submission Card -->
+    <section id="successCard" class="hidden bg-white rounded-3xl border border-hospital-border shadow-xl shadow-blue-900/5 p-6 sm:p-10 text-center">
+      <div class="w-20 h-20 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-4xl mx-auto mb-5">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-hospital-dark mb-3">
+        Complaint Submitted
+      </h2>
+
+      <p class="text-slate-700 text-base sm:text-lg max-w-lg mx-auto mb-6 font-medium">
+        Your complaint has been submitted successfully. Thank you for your feedback.
+      </p>
+
+      <!-- Reference Number Box -->
+      <div class="inline-block bg-hospital-light border-2 border-dashed border-hospital-primary rounded-2xl px-6 py-4 mb-6">
+        <span class="block text-xs uppercase tracking-wider font-semibold text-slate-600 mb-1">
+          Complaint Reference Number
+        </span>
+        <strong id="referenceNumberDisplay" class="text-xl sm:text-2xl font-extrabold text-hospital-dark tracking-wider">
+          HR-20261204-0000
+        </strong>
+      </div>
+
+      <!-- Submitted Summary -->
+      <div id="submittedSummary" class="max-w-lg mx-auto text-left bg-hospital-soft border border-hospital-border rounded-2xl p-5 mb-8 text-sm sm:text-base space-y-2 text-slate-800"></div>
+
+      <!-- Submit Another Complaint Button -->
+      <div class="max-w-md mx-auto">
+        <button
+          type="button"
+          id="newComplaintBtn"
+          class="w-full py-4 px-6 bg-hospital-dark hover:bg-hospital-darker active:scale-[0.99] text-white font-bold text-base rounded-full shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2.5 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-plus"></i>
+          <span>Submit Another Complaint</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- General Website QR Code Modal -->
+  <div id="qrModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-hospital-border text-center relative">
+      <button
+        type="button"
+        id="closeQrModalBtn"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xl font-bold transition cursor-pointer"
+      >
+        &times;
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-hospital-light text-hospital-dark flex items-center justify-center text-xl mx-auto mb-3">
+        <i class="fa-solid fa-qrcode"></i>
+      </div>
+
+      <h3 id="qrModalTitle" class="text-xl font-extrabold text-hospital-dark mb-1">
+        Hamza Rehab Portal QR
+      </h3>
+      <p class="text-sm text-slate-600 mb-5">
+        Scan this QR code with your phone camera to open the Patient Complaint Portal.
+      </p>
+
+      <div class="bg-hospital-soft border border-hospital-border rounded-2xl p-5 mb-4 flex flex-col items-center">
+        <img
+          id="websiteQrImage"
+          src=""
+          alt="Scan to open Hamza Rehab Patient Complaint Portal"
+          class="w-48 h-48 rounded-xl bg-white p-2 shadow-sm"
+          onerror="this.src='https://placehold.co/200x200/e8f2ff/0b3d91?text=Hamza+Rehab+QR'"
+        />
+        <span class="mt-3 text-xs font-bold text-hospital-dark break-all" id="websiteUrlText"></span>
+      </div>
+
+      <button
+        type="button"
+        id="closeQrBottomBtn"
+        class="w-full py-3 px-4 bg-hospital-dark hover:bg-hospital-darker text-white font-semibold rounded-full text-sm transition cursor-pointer"
+      >
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-hospital-border py-5 text-center text-xs sm:text-sm text-slate-500">
+    <div class="max-w-4xl mx-auto px-4">
+      <p>&copy; 2026 <strong>Hamza Rehab</strong> &bull; Patient Relations &amp; Quality Care</p>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      // Automatically route to Flask on port 5000 if opened via file:// or VS Code Live Server (ports 5500/5501)
+      const isLocalStaticPreview =
+        window.location.protocol === 'file:' ||
+        ['5500', '5501', '3000', '8080'].includes(window.location.port);
+
+      const API_ENDPOINT = isLocalStaticPreview
+        ? 'http://127.0.0.1:5000/api/submit-complaint'
+        : '/api/submit-complaint';
+
+      // Complaint categories and exact subcategories
+      const COMPLAINT_DATA = {
+        Maintenance: [
+          'AC not working',
+          'Fan not working',
+          'Light not working',
+          'Electrical problems',
+          'Water leakage',
+          'Bathroom maintenance',
+          'Bed or furniture damage',
+          'Other maintenance issues',
+        ],
+        'Ward Boy': [
+          'Rude behaviour',
+          'Delay in responding to patient requests',
+          'Not attending patients properly',
+          'Lack of assistance',
+          'Improper communication',
+          'Other complaints',
+        ],
+        Housekeeping: [
+          'Room not cleaned properly',
+          'Bathroom cleaning issues',
+          'Bedsheet not changed',
+          'Dustbin not cleaned',
+          'Delay in cleaning',
+          'Rude behaviour',
+          'Other housekeeping issues',
+        ],
+        Nurses: [
+          'Rude behaviour',
+          'Delay in attending patients',
+          'Improper communication',
+          'Delay in providing prescribed care',
+          'Not responding to patient requests',
+          'Other nursing complaints',
+        ],
+        Therapy: [
+          'Delay in therapy sessions',
+          'Therapist behaviour',
+          'Session cancellation',
+          'Improper communication',
+          'Scheduling problems',
+          'Other therapy complaints',
+        ],
+      };
+
+      // Selection state
+      let selectedCategory = '';
+      let selectedSubcategory = '';
+      let selectedPriority = '';
+
+      // DOM References
+      const form = document.getElementById('complaintForm');
+      const patientNameInput = document.getElementById('patientName');
+      const roomNumberSelect = document.getElementById('roomNumber');
+      const patientPhoneInput = document.getElementById('patientPhone');
+      const patientEmailInput = document.getElementById('patientEmail');
+      const categoryCards = document.querySelectorAll('.category-card');
+      const subcategorySection = document.getElementById('subcategorySection');
+      const selectedCategoryTitle = document.getElementById('selectedCategoryTitle');
+      const subcategoryGrid = document.getElementById('subcategoryGrid');
+      const detailsSection = document.getElementById('detailsSection');
+      const descriptionInput = document.getElementById('complaintDescription');
+      const priorityButtons = document.querySelectorAll('.priority-btn');
+      const submitBtn = document.getElementById('submitBtn');
+      const errorBanner = document.getElementById('errorBanner');
+      const errorMessage = document.getElementById('errorMessage');
+      const complaintCard = document.getElementById('complaintCard');
+      const successCard = document.getElementById('successCard');
+      const referenceNumberDisplay = document.getElementById('referenceNumberDisplay');
+      const submittedSummary = document.getElementById('submittedSummary');
+      const newComplaintBtn = document.getElementById('newComplaintBtn');
+
+      // Show validation or server error banner
+      function showError(msg) {
+        errorMessage.textContent = msg;
+        errorBanner.classList.remove('hidden');
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // Hide error banner
+      function hideError() {
+        errorBanner.classList.add('hidden');
+      }
+
+      // Category card selection
+      categoryCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          hideError();
+          selectedCategory = card.dataset.category;
+          selectedSubcategory = '';
+
+          // Reset all cards to default styling
+          categoryCards.forEach((c) => {
+            c.classList.remove('bg-hospital-dark', 'border-hospital-dark', 'shadow-lg', 'shadow-blue-900/20');
+            c.classList.add('bg-hospital-soft', 'border-hospital-border');
+            c.querySelector('.cat-label').classList.remove('text-white');
+            c.querySelector('.cat-label').classList.add('text-slate-800');
+          });
+
+          // Highlight active card
+          card.classList.remove('bg-hospital-soft', 'border-hospital-border');
+          card.classList.add('bg-hospital-dark', 'border-hospital-dark', 'shadow-lg', 'shadow-blue-900/20');
+          card.querySelector('.cat-label').classList.remove('text-slate-800');
+          card.querySelector('.cat-label').classList.add('text-white');
+
+          renderSubcategories(selectedCategory);
+          subcategorySection.classList.remove('hidden');
+          detailsSection.classList.add('hidden');
+        });
+      });
+
+      // Render subcategory buttons
+      function renderSubcategories(category) {
+        selectedCategoryTitle.textContent = category;
+        subcategoryGrid.innerHTML = '';
+
+        const options = COMPLAINT_DATA[category] || [];
+        options.forEach((issue) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'subcat-btn text-left px-4 py-3.5 bg-white hover:bg-hospital-light border-2 border-hospital-border rounded-2xl text-sm sm:text-base font-medium text-slate-800 flex items-center justify-between gap-3 transition-all cursor-pointer active:scale-[0.99]';
+          btn.innerHTML = `
+            <span>${issue}</span>
+            <i class="fa-solid fa-circle-check text-hospital-dark opacity-0 transition-opacity check-icon"></i>
+          `;
+
+          btn.addEventListener('click', () => {
+            hideError();
+            selectedSubcategory = issue;
+
+            document.querySelectorAll('.subcat-btn').forEach((b) => {
+              b.classList.remove('bg-hospital-light', 'border-hospital-dark', 'text-hospital-dark', 'font-bold');
+              b.classList.add('bg-white', 'border-hospital-border', 'text-slate-800', 'font-medium');
+              b.querySelector('.check-icon').classList.add('opacity-0');
+            });
+
+            btn.classList.remove('bg-white', 'border-hospital-border', 'text-slate-800', 'font-medium');
+            btn.classList.add('bg-hospital-light', 'border-hospital-dark', 'text-hospital-dark', 'font-bold');
+            btn.querySelector('.check-icon').classList.remove('opacity-0');
+
+            detailsSection.classList.remove('hidden');
+          });
+
+          subcategoryGrid.appendChild(btn);
+        });
+      }
+
+      // Priority selection (optional; clicking an already selected option deselects it)
+      priorityButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          hideError();
+          const clickedPriority = btn.dataset.priority;
+          const isAlreadySelected = selectedPriority === clickedPriority;
+
+          priorityButtons.forEach((b) => {
+            b.classList.remove(
+              'bg-green-50', 'border-green-600', 'ring-2', 'ring-green-200',
+              'bg-amber-50', 'border-amber-500', 'ring-amber-200',
+              'bg-red-50', 'border-red-600', 'ring-red-200'
+            );
+            b.classList.add('bg-white', 'border-hospital-border');
+          });
+
+          if (isAlreadySelected) {
+            selectedPriority = '';
+            return;
+          }
+
+          selectedPriority = clickedPriority;
+          btn.classList.remove('bg-white', 'border-hospital-border');
+          if (selectedPriority === 'Low') {
+            btn.classList.add('bg-green-50', 'border-green-600', 'ring-2', 'ring-green-200');
+          } else if (selectedPriority === 'Medium') {
+            btn.classList.add('bg-amber-50', 'border-amber-500', 'ring-2', 'ring-amber-200');
+          } else if (selectedPriority === 'High') {
+            btn.classList.add('bg-red-50', 'border-red-600', 'ring-2', 'ring-red-200');
+          }
+        });
+      });
+
+      // Submit Form to Python Flask Backend
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideError();
+
+        const patientName = patientNameInput.value.trim();
+        const roomNumber = roomNumberSelect.value;
+        const patientPhone = patientPhoneInput.value.trim();
+        const patientEmail = patientEmailInput.value.trim();
+        const description = descriptionInput.value.trim();
+
+        // Client-side validation (Priority is optional)
+        if (!patientName) return showError('Please enter the Patient Name.');
+        if (!roomNumber) return showError('Please select a Room Number (Room 1 to Room 12).');
+        if (patientEmail && !patientEmail.includes('@')) return showError('Please enter a valid Email Address or leave it blank.');
+        if (!selectedCategory) return showError('Please select a Complaint Category.');
+        if (!selectedSubcategory) return showError('Please select a Specific Complaint issue.');
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>SENDING COMPLAINT...</span>';
+
+        const payload = {
+          patientName,
+          roomNumber,
+          patientPhone,
+          patientEmail,
+          category: selectedCategory,
+          specificComplaint: selectedSubcategory,
+          description,
+          priority: selectedPriority,
+        };
+
+        try {
+          const response = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          // Read raw text first to prevent "Unexpected end of JSON input" on empty/HTML responses
+          const rawText = await response.text();
+          let data = {};
+          if (rawText) {
+            try {
+              data = JSON.parse(rawText);
+            } catch (parseErr) {
+              throw new Error(
+                `Server returned an unexpected non-JSON response (HTTP ${response.status}). Make sure Flask (app.py) is running and handling /api/submit-complaint.`
+              );
+            }
+          } else {
+            throw new Error(
+              `Empty response from server (HTTP ${response.status}). Check that app.py is running or check Render logs for SMTP timeout.`
+            );
+          }
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || `Server error (HTTP ${response.status}). Unable to send complaint email.`);
+          }
+
+          // Display confirmation summary returned by Python backend
+          referenceNumberDisplay.textContent = data.referenceNumber;
+          submittedSummary.innerHTML = `
+            <p><strong>Hospital:</strong> Hamza Rehab</p>
+            <p><strong>Patient Name:</strong> ${patientName}</p>
+            <p><strong>Room Number:</strong> ${roomNumber}</p>
+            ${patientPhone ? `<p><strong>Phone Number:</strong> ${patientPhone}</p>` : ''}
+            ${patientEmail ? `<p><strong>Email Address:</strong> ${patientEmail}</p>` : ''}
+            <p><strong>Category:</strong> ${selectedCategory} &mdash; ${selectedSubcategory}</p>
+            ${selectedPriority ? `<p><strong>Priority Level:</strong> ${selectedPriority}</p>` : ''}
+            <p><strong>Submitted On:</strong> ${data.submittedAt}</p>
+          `;
+
+          complaintCard.classList.add('hidden');
+          successCard.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          showError(
+            err.message.includes('Failed to fetch')
+              ? 'Cannot reach the Python server. Make sure "python app.py" is running on port 5000 (or deployed on Render).'
+              : err.message
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>SUBMIT COMPLAINT</span>';
+        }
+      });
+
+      // Reset form to submit another complaint
+      newComplaintBtn.addEventListener('click', () => {
+        form.reset();
+        selectedCategory = '';
+        selectedSubcategory = '';
+        selectedPriority = '';
+
+        categoryCards.forEach((c) => {
+          c.classList.remove('bg-hospital-dark', 'border-hospital-dark', 'shadow-lg', 'shadow-blue-900/20');
+          c.classList.add('bg-hospital-soft', 'border-hospital-border');
+          c.querySelector('.cat-label').classList.remove('text-white');
+          c.querySelector('.cat-label').classList.add('text-slate-800');
+        });
+
+        priorityButtons.forEach((b) => {
+          b.classList.remove(
+            'bg-green-50', 'border-green-600', 'ring-2', 'ring-green-200',
+            'bg-amber-50', 'border-amber-500', 'ring-amber-200',
+            'bg-red-50', 'border-red-600', 'ring-red-200'
+          );
+          b.classList.add('bg-white', 'border-hospital-border');
+        });
+
+        subcategorySection.classList.add('hidden');
+        detailsSection.classList.add('hidden');
+        hideError();
+
+        successCard.classList.add('hidden');
+        complaintCard.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // General Website QR Code Modal
+      const qrModal = document.getElementById('qrModal');
+      const openQrModalBtn = document.getElementById('openQrModalBtn');
+      const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+      const closeQrBottomBtn = document.getElementById('closeQrBottomBtn');
+      const websiteQrImage = document.getElementById('websiteQrImage');
+      const websiteUrlText = document.getElementById('websiteUrlText');
+
+      openQrModalBtn.addEventListener('click', () => {
+        const cleanWebsiteUrl = window.location.origin + window.location.pathname;
+        websiteQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(cleanWebsiteUrl)}`;
+        websiteUrlText.textContent = cleanWebsiteUrl;
+        qrModal.classList.remove('hidden');
+      });
+
+      const closeQrModal = () => qrModal.classList.add('hidden');
+      closeQrModalBtn.addEventListener('click', closeQrModal);
+      closeQrBottomBtn.addEventListener('click', closeQrModal);
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) closeQrModal();
+      });
+    })();
+  </script>
+</body>
+</html>
