@@ -21,12 +21,18 @@
           },
           colors: {
             hospital: {
-              dark: '#0b3d91',
-              darker: '#082c6c',
-              primary: '#1d63dc',
-              light: '#e8f2ff',
-              soft: '#f3f8ff',
-              border: '#c5dcf8',
+              dark: '#001b87',
+              darker: '#001261',
+              primary: '#0a2cb3',
+              light: '#edf1fc',
+              soft: '#f7f9fe',
+              border: '#c7d2f2',
+            },
+            brand: {
+              navy: '#001b87',
+              gold: '#fcb305',
+              goldHover: '#e39f00',
+              goldLight: '#fff8e6',
             }
           }
         }
@@ -34,18 +40,28 @@
     }
   </script>
 </head>
-<body class="bg-hospital-soft text-slate-900 font-sans min-h-screen flex flex-col antialiased selection:bg-hospital-primary selection:text-white">
+<body class="bg-hospital-soft text-slate-900 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-gold selection:text-brand-navy">
 
   <!-- Top Hospital Header -->
-  <header class="bg-gradient-to-r from-hospital-dark to-hospital-primary text-white shadow-md sticky top-0 z-40">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+  <header class="bg-gradient-to-r from-brand-navy via-[#06249c] to-brand-navy text-white shadow-md sticky top-0 z-40 border-b-4 border-brand-gold">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-white text-hospital-dark flex items-center justify-center text-2xl shadow-sm shrink-0">
-          <i class="fa-solid fa-hospital"></i>
+        <!-- Hamsa Rehab Logo (loads logo.webp from same folder with clean fallback) -->
+        <div class="h-14 px-2.5 rounded-2xl bg-white flex items-center justify-center shadow-md shrink-0 border-2 border-brand-gold overflow-hidden" aria-label="Hamsa Rehab Logo">
+          <img
+            src="logo.webp"
+            alt="Hamsa Rehab Logo"
+            class="h-10 w-auto max-w-[110px] object-contain"
+            onerror="this.onerror=null; this.src='https://placehold.co/120x80/ffffff/001b87?text=HAMSA';"
+          />
         </div>
+
         <div>
-          <span class="block text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Hamza Rehab</span>
-          <span class="block text-xs sm:text-sm text-blue-100 font-medium">Patient Care &amp; Service Quality Portal</span>
+          <div class="flex items-center gap-2">
+            <span class="block text-xl sm:text-2xl font-extrabold tracking-tight leading-none text-brand-gold">HAMSA</span>
+            <span class="inline-block text-xs sm:text-sm font-extrabold tracking-[0.22em] uppercase bg-white/15 text-white px-2 py-0.5 rounded-md border border-brand-gold/40">REHAB</span>
+          </div>
+          <span class="block text-xs sm:text-sm text-indigo-100 font-medium mt-1">Patient Care &amp; Service Quality Portal</span>
         </div>
       </div>
 
@@ -53,7 +69,7 @@
         <button
           type="button"
           id="openQrModalBtn"
-          class="bg-white/15 hover:bg-white/25 active:scale-95 text-white border border-white/30 px-4 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+          class="bg-brand-gold hover:bg-brand-goldHover active:scale-95 text-brand-navy px-4 py-2.5 rounded-full text-sm font-extrabold flex items-center gap-2 shadow-sm transition cursor-pointer"
           title="Scan QR Code to Open Website"
         >
           <i class="fa-solid fa-qrcode text-base"></i>
@@ -67,14 +83,22 @@
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
     <!-- Main Complaint Form Card -->
-    <section id="complaintCard" class="bg-white rounded-3xl border border-hospital-border shadow-xl shadow-blue-900/5 p-5 sm:p-8 md:p-10 transition-all">
+    <section id="complaintCard" class="bg-white rounded-3xl border border-hospital-border shadow-xl shadow-indigo-950/5 p-5 sm:p-8 md:p-10 transition-all">
 
-      <!-- Portal Heading -->
+      <!-- Portal Heading with Centered Brand Logo -->
       <div class="text-center pb-6 mb-7 border-b-2 border-hospital-light">
-        <span class="inline-block bg-hospital-light text-hospital-dark text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
-          Hamza Rehab Feedback Desk
-        </span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-hospital-dark tracking-tight mb-2">
+        <div class="inline-flex flex-col items-center justify-center mb-3">
+          <div class="px-4 py-2 rounded-2xl bg-white border border-hospital-light shadow-xs flex items-center justify-center">
+            <img
+              src="logo.webp"
+              alt="Hamsa Rehab Logo"
+              class="h-24 sm:h-28 w-auto max-w-[240px] object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/220x140/ffffff/001b87?text=HAMSA+REHAB';"
+            />
+          </div>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight mb-2">
           Patient Complaint Portal
         </h1>
         <p class="text-slate-600 text-base sm:text-lg">
@@ -273,8 +297,8 @@
               id="complaintDescription"
               name="complaintDescription"
               rows="5"
-              placeholder="Optionally describe your complaint in detail so our team at Hamza Rehab can assist you quickly..."
-              class="w-full px-4 py-3.5 text-base text-slate-900 bg-white border-2 border-hospital-border rounded-2xl focus:outline-none focus:border-hospital-primary focus:ring-4 focus:ring-blue-500/15 transition"
+              placeholder="Optionally describe your complaint in detail so our team at Hamsa Rehab can assist you quickly..."
+              class="w-full px-4 py-3.5 text-base text-slate-900 bg-white border-2 border-hospital-border rounded-2xl focus:outline-none focus:border-brand-navy focus:ring-4 focus:ring-brand-gold/25 transition"
             ></textarea>
           </div>
 
@@ -303,7 +327,7 @@
                 data-priority="Medium"
                 class="priority-btn border-2 border-hospital-border bg-white hover:bg-amber-50/70 rounded-2xl p-4 flex items-center gap-3.5 text-left transition-all cursor-pointer active:scale-95"
               >
-                <span class="w-4 h-4 rounded-full bg-amber-500 shrink-0 ring-4 ring-amber-100"></span>
+                <span class="w-4 h-4 rounded-full bg-brand-gold shrink-0 ring-4 ring-amber-100"></span>
                 <div>
                   <span class="block font-bold text-slate-900 text-base">Medium</span>
                   <span class="block text-xs text-slate-500">Needs attention</span>
@@ -330,7 +354,7 @@
             <button
               type="submit"
               id="submitBtn"
-              class="w-full py-4 px-6 bg-hospital-dark hover:bg-hospital-darker active:scale-[0.99] text-white font-extrabold text-base sm:text-lg tracking-wide rounded-full shadow-lg shadow-blue-900/25 flex items-center justify-center gap-3 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              class="w-full py-4 px-6 bg-brand-navy hover:bg-hospital-darker active:scale-[0.99] text-brand-gold border-2 border-brand-gold font-extrabold text-base sm:text-lg tracking-wide rounded-full shadow-lg shadow-indigo-950/25 flex items-center justify-center gap-3 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <i class="fa-solid fa-paper-plane"></i>
               <span>SUBMIT COMPLAINT</span>
@@ -342,12 +366,12 @@
     </section>
 
     <!-- Successful Submission Card -->
-    <section id="successCard" class="hidden bg-white rounded-3xl border border-hospital-border shadow-xl shadow-blue-900/5 p-6 sm:p-10 text-center">
-      <div class="w-20 h-20 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-4xl mx-auto mb-5">
-        <i class="fa-solid fa-circle-check"></i>
+    <section id="successCard" class="hidden bg-white rounded-3xl border border-hospital-border shadow-xl shadow-indigo-950/5 p-6 sm:p-10 text-center">
+      <div class="w-20 h-20 rounded-full bg-brand-goldLight border-2 border-brand-gold text-brand-navy flex items-center justify-center text-4xl mx-auto mb-5">
+        <i class="fa-solid fa-circle-check text-brand-gold"></i>
       </div>
 
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-hospital-dark mb-3">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">
         Complaint Submitted
       </h2>
 
@@ -356,12 +380,12 @@
       </p>
 
       <!-- Reference Number Box -->
-      <div class="inline-block bg-hospital-light border-2 border-dashed border-hospital-primary rounded-2xl px-6 py-4 mb-6">
-        <span class="block text-xs uppercase tracking-wider font-semibold text-slate-600 mb-1">
+      <div class="inline-block bg-brand-goldLight border-2 border-dashed border-brand-gold rounded-2xl px-6 py-4 mb-6">
+        <span class="block text-xs uppercase tracking-wider font-bold text-brand-navy/80 mb-1">
           Complaint Reference Number
         </span>
-        <strong id="referenceNumberDisplay" class="text-xl sm:text-2xl font-extrabold text-hospital-dark tracking-wider">
-          HR-20261204-0000
+        <strong id="referenceNumberDisplay" class="text-xl sm:text-2xl font-extrabold text-brand-navy tracking-wider">
+          HR-20261207-0000
         </strong>
       </div>
 
@@ -373,7 +397,7 @@
         <button
           type="button"
           id="newComplaintBtn"
-          class="w-full py-4 px-6 bg-hospital-dark hover:bg-hospital-darker active:scale-[0.99] text-white font-bold text-base rounded-full shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2.5 transition cursor-pointer"
+          class="w-full py-4 px-6 bg-brand-navy hover:bg-hospital-darker active:scale-[0.99] text-brand-gold border-2 border-brand-gold font-bold text-base rounded-full shadow-lg shadow-indigo-950/20 flex items-center justify-center gap-2.5 transition cursor-pointer"
         >
           <i class="fa-solid fa-plus"></i>
           <span>Submit Another Complaint</span>
@@ -384,23 +408,29 @@
   </main>
 
   <!-- General Website QR Code Modal -->
-  <div id="qrModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-hospital-border text-center relative">
+  <div id="qrModal" class="hidden fixed inset-0 bg-brand-navy/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border-2 border-brand-gold text-center relative">
       <button
         type="button"
         id="closeQrModalBtn"
         aria-label="Close modal"
-        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xl font-bold transition cursor-pointer"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-hospital-light hover:bg-brand-goldLight text-brand-navy flex items-center justify-center text-xl font-bold transition cursor-pointer"
       >
         &times;
       </button>
 
-      <div class="w-12 h-12 rounded-2xl bg-hospital-light text-hospital-dark flex items-center justify-center text-xl mx-auto mb-3">
-        <i class="fa-solid fa-qrcode"></i>
+      <!-- Hamsa Rehab Logo in QR Modal -->
+      <div class="h-16 px-3 rounded-2xl bg-white border border-brand-gold/40 inline-flex items-center justify-center mx-auto mb-3 shadow-xs">
+        <img
+          src="logo.webp"
+          alt="Hamsa Rehab Logo"
+          class="h-12 w-auto max-w-[140px] object-contain"
+          onerror="this.onerror=null; this.src='https://placehold.co/140x90/ffffff/001b87?text=HAMSA+REHAB';"
+        />
       </div>
 
-      <h3 id="qrModalTitle" class="text-xl font-extrabold text-hospital-dark mb-1">
-        Hamza Rehab Portal QR
+      <h3 id="qrModalTitle" class="text-xl font-extrabold text-brand-navy mb-1">
+        Hamsa Rehab Portal QR
       </h3>
       <p class="text-sm text-slate-600 mb-5">
         Scan this QR code with your phone camera to open the Patient Complaint Portal.
@@ -410,17 +440,17 @@
         <img
           id="websiteQrImage"
           src=""
-          alt="Scan to open Hamza Rehab Patient Complaint Portal"
-          class="w-48 h-48 rounded-xl bg-white p-2 shadow-sm"
-          onerror="this.src='https://placehold.co/200x200/e8f2ff/0b3d91?text=Hamza+Rehab+QR'"
+          alt="Scan to open Hamsa Rehab Patient Complaint Portal"
+          class="w-48 h-48 rounded-xl bg-white p-2 shadow-sm border border-brand-gold/40"
+          onerror="this.src='https://placehold.co/200x200/edf1fc/001b87?text=Hamsa+Rehab+QR'"
         />
-        <span class="mt-3 text-xs font-bold text-hospital-dark break-all" id="websiteUrlText"></span>
+        <span class="mt-3 text-xs font-bold text-brand-navy break-all" id="websiteUrlText"></span>
       </div>
 
       <button
         type="button"
         id="closeQrBottomBtn"
-        class="w-full py-3 px-4 bg-hospital-dark hover:bg-hospital-darker text-white font-semibold rounded-full text-sm transition cursor-pointer"
+        class="w-full py-3 px-4 bg-brand-navy hover:bg-hospital-darker text-brand-gold font-bold rounded-full text-sm transition cursor-pointer"
       >
         Done
       </button>
@@ -428,9 +458,17 @@
   </div>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-hospital-border py-5 text-center text-xs sm:text-sm text-slate-500">
-    <div class="max-w-4xl mx-auto px-4">
-      <p>&copy; 2026 <strong>Hamza Rehab</strong> &bull; Patient Relations &amp; Quality Care</p>
+  <footer class="bg-brand-navy border-t-4 border-brand-gold py-5 text-center text-xs sm:text-sm text-indigo-100">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+      <div class="h-7 px-1.5 rounded-md bg-white inline-flex items-center justify-center shrink-0 overflow-hidden">
+        <img
+          src="logo.webp"
+          alt="Hamsa Rehab"
+          class="h-5 w-auto max-w-[60px] object-contain"
+          onerror="this.onerror=null; this.src='https://placehold.co/60x40/ffffff/001b87?text=HR';"
+        />
+      </div>
+      <p>&copy; 2026 <strong class="text-brand-gold">HAMSA REHAB</strong> &bull; Patient Relations &amp; Quality Care</p>
     </div>
   </footer>
 
@@ -691,7 +729,7 @@
           // Display confirmation summary returned by Python backend
           referenceNumberDisplay.textContent = data.referenceNumber;
           submittedSummary.innerHTML = `
-            <p><strong>Hospital:</strong> Hamza Rehab</p>
+            <p><strong>Hospital:</strong> Hamsa Rehab</p>
             <p><strong>Patient Name:</strong> ${patientName}</p>
             <p><strong>Room Number:</strong> ${roomNumber}</p>
             ${patientPhone ? `<p><strong>Phone Number:</strong> ${patientPhone}</p>` : ''}
@@ -758,7 +796,7 @@
 
       openQrModalBtn.addEventListener('click', () => {
         const cleanWebsiteUrl = window.location.origin + window.location.pathname;
-        websiteQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(cleanWebsiteUrl)}`;
+        websiteQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&color=001b87&data=${encodeURIComponent(cleanWebsiteUrl)}`;
         websiteUrlText.textContent = cleanWebsiteUrl;
         qrModal.classList.remove('hidden');
       });
